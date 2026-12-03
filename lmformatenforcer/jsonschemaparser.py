@@ -263,7 +263,11 @@ def get_parser(
         item_schema = value_schema.items or JsonSchemaParser.ANY_JSON_OBJECT_SCHEMA
         return ListParsingState(parsing_state, item_schema, value_schema.minItems, value_schema.maxItems)
     elif isinstance(value_schema.type, list):
-        parsers = [get_parser(parsing_state, JsonSchemaObject(type=schema)) for schema in value_schema.type]
+        parsers = []
+        for schema_type in value_schema.type:
+            branch_schema = deepcopy(value_schema)
+            branch_schema.type = schema_type
+            parsers.append(get_parser(parsing_state, branch_schema))
         return UnionParser(parsers)
     else:
         raise Exception("Unsupported type " + str(value_schema.type))
