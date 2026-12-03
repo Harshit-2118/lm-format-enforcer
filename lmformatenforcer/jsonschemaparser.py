@@ -211,7 +211,10 @@ def get_parser(
     elif value_schema.type == "object":
         return ObjectParsingState(value_schema, parsing_state)
     elif value_schema.type == None and value_schema.ref:
-        value_class_name = value_schema.ref.split('/')[-1]
+        # Decode ~1 first so ~01 remains the literal ~1.
+        value_class_name = (
+            value_schema.ref.split('/')[-1].replace('~1', '/').replace('~0', '~')
+        )
         extras = parsing_state.context.model_class.extras
         # Pydantic V1 and V2 have different names for the definitions field
         if 'definitions' in extras:
