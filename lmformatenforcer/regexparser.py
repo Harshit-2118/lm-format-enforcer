@@ -76,6 +76,7 @@ class RegexParser(CharacterLevelParser):
         if self.context:
             not_anything_else_characters = set([c for c in self.context.pattern.alphabet.keys() if c != anything_else])
             self.context.anything_else_characters = "".join([c for c in new_alphabet if c not in not_anything_else_characters])    
+            self.context.state_character_cache.clear()
     
     @CharacterLevelParser.config.setter
     def config(self, new_config: CharacterLevelParserConfig):
